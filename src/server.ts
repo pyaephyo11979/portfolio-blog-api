@@ -7,6 +7,7 @@ import authRouter from '@features/auth/router';
 import postsRouter from '@features/posts/route';
 import messagesRouter from '@features/messages/router';
 import { initPrisma } from '@utils/prisma';
+import { rateLimiter } from './middlewares/rate-limiter';
 
 const app = express();
 
@@ -19,6 +20,9 @@ app.use(
 app.use(express.urlencoded({ extended: true }));
 app.use(express.json());
 app.use(cookieParser());
+
+
+app.use(rateLimiter);
 
 app.use('/api/auth', authRouter);
 app.use('/api/posts', postsRouter);
